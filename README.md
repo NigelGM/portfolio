@@ -57,7 +57,7 @@ See [`api/contact.ts`](api/contact.ts) and [`vercel.json`](vercel.json).
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 22.
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
 git clone https://github.com/NigelGM/portfolio.git
