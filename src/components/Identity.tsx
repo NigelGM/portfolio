@@ -102,8 +102,7 @@ export default function Identity() {
       <GridLights />
       <div className="frame">
         <div className="who">
-          <PixelMark />
-          <h1>{greeting}</h1>
+          <div className="hello"><PixelMark /><h1>{greeting}</h1></div>
           <p className="headline">{headline}</p>
           <Typed />
           <div className="lead">{introduction.map((p) => <p key={p}><Rich>{p}</Rich></p>)}<p><mark>{looking}</mark></p></div>

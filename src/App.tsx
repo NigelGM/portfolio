@@ -44,15 +44,44 @@ function ProjectSheet({ project, views }: { project: Project; views: View[] }) {
       <div className="about">
         <h3>{project.name}</h3>
         <p className="meta">{project.meta}</p>
-        {project.tagline && <p className="tagline">{project.tagline}</p>}
         <p className="intro">{project.intro}</p>
-        {project.why && (
-          <p className="why"><b>{project.why.figure}</b><span>{project.why.text} <a href={project.why.url}>{project.why.source}</a></span></p>
-        )}
         <ul className="points">{project.points.map((p) => <li key={p}><Rich>{p}</Rich></li>)}</ul>
         {project.links && <p className="links">{project.links.map((l, i) => <a key={l.url} className={i ? '' : 'btn'} href={l.url}>{l.label}</a>)}</p>}
       </div>
       <Views views={views} />
+    </article>
+  )
+}
+
+/** My main product gets a full-width band, a large headline and a bigger phone. */
+function RallyFeature() {
+  const { id, name, meta, tagline, intro, why, points, links } = projects.rally
+  return (
+    <article id={id} className="feature">
+      <div className="frame">
+        <div className="feature-head">
+          <div>
+            <h3>{name}</h3>
+            <p className="meta">{meta}</p>
+            <p className="tagline">{tagline}</p>
+          </div>
+          <div>
+            <p className="intro">{intro}</p>
+            <p className="links">{links!.map((l) => <a key={l.url} className="btn" href={l.url}>{l.label}</a>)}</p>
+          </div>
+        </div>
+        <div className="feature-body">
+          <Views views={[
+            { label: 'App Tour', note: 'Real Screens, Sample People', content: <RallyTour /> },
+            { label: 'Try a Sketch', note: 'Sample Quests', content: <RallyDemo /> },
+            { label: 'Safety', note: 'Sample Chat', content: <RallySafety /> },
+          ]} />
+          <div className="feature-side">
+            <p className="why"><b>{why!.figure}</b><span>{why!.text} <a href={why!.url}>{why!.source}</a></span></p>
+            <ul className="points">{points.map((p) => <li key={p}><Rich>{p}</Rich></li>)}</ul>
+          </div>
+        </div>
+      </div>
     </article>
   )
 }
@@ -106,11 +135,9 @@ export default function App() {
         <section id="projects">
           <div className="frame">
             <h2>Projects</h2>
-            <ProjectSheet project={projects.rally} views={[
-              { label: 'App Tour', note: 'Real Screens, Sample People', content: <RallyTour /> },
-              { label: 'Try a Sketch', note: 'Sample Quests', content: <RallyDemo /> },
-              { label: 'Safety', note: 'Sample Chat', content: <RallySafety /> },
-            ]} />
+          </div>
+          <RallyFeature />
+          <div className="frame">
             <ProjectSheet project={projects.clinic} views={[
               { label: 'Try a Sketch', note: 'Sample Patients', content: <ClinicDemo /> },
               { label: 'Real App', note: 'Sample Patients', content: <img className="shot" src="./clinicconnect.webp" width="1279" height="968" loading="lazy" alt="ClinicConnect on a desktop: a command box at the top, and a patient list below with urgency labels such as Extreme and High" /> },
