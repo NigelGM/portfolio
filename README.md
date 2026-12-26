@@ -99,4 +99,4 @@ vercel.json        Security headers and hosting settings
 
 ## Credits
 
-Set in [IBM Plex](https://www.ibm.com/plex/). Skill logos come from Simple Icons, Material Design Icons and Devicon, and belong to their owners.
+Set in [IBM Plex](https://www.ibm.com/plex/). Logos and icons come from Simple Icons, Material Design Icons and Devicon, and logos belong to their owners.

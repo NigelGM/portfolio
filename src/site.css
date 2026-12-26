@@ -135,6 +135,12 @@ kbd { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 5px; backg
 .lead p:not(:last-child) mark { margin: 0; padding: 0; background: none; color: inherit; font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: clamp(16px, 2.6vh, 26px); font: 400 16px var(--mono); }
 .links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.identity .links { gap: 12px; }
+.profiles { display: flex; gap: 12px; }
+.profiles li { flex: none; }
+.links .profiles a { justify-content: center; width: 48px; height: 48px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); }
+.links .profiles a:hover { border-color: var(--sky); background: var(--sky); color: var(--on-sky); }
+.profiles svg { width: 26px; fill: currentColor; }
 
 dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-top: 1px solid var(--rule); }
 dl > div:last-child { border-bottom: 1px solid var(--rule); }
@@ -485,6 +491,9 @@ fieldset input:focus-visible + span { outline: 3px solid var(--link); outline-of
   .brand { font-size: 15px; }
   .mark { width: 52px; }
   .hello { gap: 14px; }
+  /* One row of buttons, then one row of icons */
+  .identity .links .btn { flex: 1 1 auto; padding: 0 13px; }
+  .profiles { flex: 1 0 100%; }
   .stats li { padding: 16px; font-size: 15px; }
   .stats b { font-size: 27px; }
   .quest { grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 236px; }

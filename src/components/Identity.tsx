@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { github, greeting, headline, introduction, linkedin, looking, resume, stats, typed } from '../data'
+import { icons } from '../icons'
 import Rich from './Rich'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -96,6 +97,12 @@ function Clock() {
   return <span className="dim">{time}</span>
 }
 
+const profiles = [
+  { icon: 'resume', label: 'Download Résumé', href: resume, download: true },
+  { icon: 'github', label: 'GitHub', href: github },
+  { icon: 'linkedin', label: 'LinkedIn', href: linkedin },
+] as const
+
 export default function Identity({ onMatch }: { onMatch?: () => void }) {
   return (
     <section id="identity" className="identity">
@@ -106,13 +113,15 @@ export default function Identity({ onMatch }: { onMatch?: () => void }) {
           <p className="headline">{headline}</p>
           <Typed />
           <div className="lead">{introduction.map((p) => <p key={p}><Rich>{p}</Rich></p>)}<p><mark>{looking}</mark></p></div>
-          <p className="links">
+          <div className="links">
             <a className="btn" href="#contact">Contact Me</a>
             {onMatch && <button className="btn plain" type="button" onClick={onMatch}>Match Me to a Role</button>}
-            <a href={resume} download>Résumé</a>
-            <a href={github}>GitHub</a>
-            <a href={linkedin}>LinkedIn</a>
-          </p>
+            <ul className="profiles">
+              {profiles.map(({ icon, label, ...link }) => (
+                <li key={icon}><a {...link} aria-label={label} title={label}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[icon].d} /></svg></a></li>
+              ))}
+            </ul>
+          </div>
         </div>
         <figure className="spec">
           <dl>
