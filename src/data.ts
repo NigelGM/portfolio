@@ -22,8 +22,9 @@ export const sections = [
 export const greeting = 'Hi, I’m Nigel!'
 export const headline = 'Software Engineer who builds secure products people use'
 export const introduction = [
-  'I am pursuing a Bachelor of Computing in Information Security with Honours at the National University of Singapore, building on a strong foundation from my Diploma with Merit in Computer Engineering (Cyber Security track) at Singapore Polytechnic.',
-  'I am passionate about using technology for good to create impactful solutions and aim to further develop my expertise in cybersecurity and AI to address emerging challenges in the field.',
+  'I combine ==Cybersecurity, Software Engineering and AI== to build technology that does good.',
+  'I co-founded Rally and led its technology ==from founding to a live pilot in under a year==. At the National Volunteer and Philanthropy Centre, my automation work has ==cut manual admin by 30%==.',
+  'I study Information Security at NUS, researched Windows security at CSIT, and volunteer with seniors and children.',
 ]
 export const looking = 'I am currently looking for a July to December 2027 internship or a full-time Software Engineer role.'
 export const typed = ['Building Rally, so plans leave the group chat', 'Looking for an internship or full-time role']

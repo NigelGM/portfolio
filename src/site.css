@@ -126,6 +126,8 @@ kbd { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 5px; backg
 @keyframes blink { 50% { opacity: 0; } }
 .lead { margin-top: 18px; max-width: 60ch; font-size: 18px; }
 .lead p + p { margin-top: 14px; }
+/* Bold only here, so the highlighter is kept for the role I am looking for */
+.lead p:not(:last-child) mark { margin: 0; padding: 0; background: none; color: inherit; font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 26px; font: 400 16px var(--mono); }
 .links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
 
