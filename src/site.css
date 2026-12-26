@@ -113,8 +113,8 @@ kbd { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 5px; backg
   .ruler .here::before { width: 36px; height: 4px; background: var(--link); }
 }
 
-/* Identity */
-.identity { position: relative; padding-top: clamp(28px, 3vw, 44px); }
+/* Identity. The gaps shrink a little on short screens, so the key figures stay in view */
+.identity { position: relative; padding-top: clamp(20px, 4.4vh, 44px); }
 .lights { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .identity .frame { position: relative; display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4.6fr); gap: 28px 52px; align-items: center; }
 .hello { display: flex; align-items: center; gap: 20px; }
@@ -122,16 +122,18 @@ kbd { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 5px; backg
 .mark-bg, .mark .off { fill: var(--accent); }
 .mark .on { fill: var(--on-accent); }
 .mark rect:not(.mark-bg) { stroke: var(--accent); stroke-width: .06; }
-.headline { margin-top: 14px; font-size: clamp(21px, 2vw, 25px); font-weight: 640; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
-.typed { min-height: 1.6em; margin-top: 8px; font: 400 clamp(15px, 1.5vw, 18px)/1.6 var(--mono); }
+.headline { margin-top: clamp(12px, 1.8vh, 18px); font-size: clamp(21px, 2vw, 25px); font-weight: 640; line-height: 1.3; letter-spacing: -.008em; text-wrap: balance; }
+.typed { min-height: 1.6em; margin-top: clamp(6px, 1vh, 10px); font: 400 clamp(15px, 1.5vw, 18px)/1.6 var(--mono); }
 .typed b { color: var(--link); }
 .typed i { display: inline-block; width: .6em; height: 1.1em; margin-left: 3px; vertical-align: -.18em; background: var(--link); animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.lead { margin-top: 12px; font-size: 17px; line-height: 1.55; }
-.lead p + p { margin-top: 10px; }
+.lead { margin-top: clamp(12px, 2.2vh, 22px); font-size: 17px; line-height: 1.7; letter-spacing: .005em; word-spacing: .04em; }
+.lead p { text-wrap: pretty; }
+.lead p:first-child, .lead p:last-child { text-wrap: balance; }
+.lead p + p { margin-top: clamp(12px, 2vh, 20px); }
 /* Bold only here, so the highlighter is kept for the role I am looking for */
 .lead p:not(:last-child) mark { margin: 0; padding: 0; background: none; color: inherit; font-weight: 700; }
-.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 16px; font: 400 16px var(--mono); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: clamp(16px, 2.6vh, 26px); font: 400 16px var(--mono); }
 .links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
 
 dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-top: 1px solid var(--rule); }
@@ -539,6 +541,11 @@ fieldset input:focus-visible + span { outline: 3px solid var(--link); outline-of
   .shoot { padding-left: 62px; }
   .branch, .shoot:nth-child(even) .branch { width: 55px; }
   .card { padding: 14px 16px 18px; }
+}
+
+@media (max-width: 460px) {
+  /* Room for two lines, so the text below doesn't move as it types */
+  .typed { min-height: 3.2em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
