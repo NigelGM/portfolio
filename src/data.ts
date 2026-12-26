@@ -23,7 +23,7 @@ export const greeting = 'Hi, I’m Nigel!'
 export const headline = 'Software Engineer who builds secure products people use'
 export const introduction = [
   'I combine ==Cybersecurity, Software Engineering and AI== to build technology that does good.',
-  'I co-founded Rally and led its technology ==from founding to a live pilot in under a year==. At the National Volunteer and Philanthropy Centre, my automation work has ==cut manual admin by 30%==.',
+  'I co-founded Rally and led its technology ==from founding to a live pilot in under a year==. At the National Volunteer and Philanthropy Centre, my automation has ==cut manual administrative work by 30%==.',
   'I study Information Security at NUS, researched Windows security at CSIT, and volunteer with seniors and children.',
 ]
 export const looking = 'I am currently looking for a July to December 2027 internship or a full-time Software Engineer role.'
@@ -158,7 +158,7 @@ export const work: Shoot[] = [
     id: 'nvpc', now: true, dates: 'Jun 2026 to Present',
     title: 'National Volunteer and Philanthropy Centre', sub: 'Software Engineering & Automation Intern',
     points: [
-      'Cut ==manual admin work by 30%== by extending the central contract repository.',
+      'Cut ==manual administrative work by 30%== by extending the central contract repository.',
       'Made internal workflows ==40% more reliable and efficient== through automation and careful testing.',
       'Helped raise ==productivity by 30%== by working with teams to introduce secure automation and AI.',
     ],
