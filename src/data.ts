@@ -20,6 +20,7 @@ export const sections = [
 /* ---------- Identity ---------- */
 
 export const greeting = 'Hi, I’m Nigel!'
+export const headline = 'Software Engineer who builds secure products people use'
 export const introduction = [
   'I am pursuing a Bachelor of Computing in Information Security with Honours at the National University of Singapore, building on a strong foundation from my Diploma with Merit in Computer Engineering (Cyber Security track) at Singapore Polytechnic.',
   'I am passionate about using technology for good to create impactful solutions and aim to further develop my expertise in cybersecurity and AI to address emerging challenges in the field.',
@@ -241,17 +242,18 @@ export const education: Shoot[] = [
 
 export type Kind = 'Leadership' | 'Volunteering' | 'Communities'
 // Each span is [first month, last month]. Leave out the last month if it is still going.
-export type Role = { kind: Kind; role: string; org: string; spans: [string, string?][]; extra?: string }
+// Roles marked top are shown first. The rest appear with Show All, or when a group is pressed.
+export type Role = { kind: Kind; top?: boolean; role: string; org: string; spans: [string, string?][]; extra?: string }
 export const community: Role[] = [
-  { kind: 'Leadership', role: 'Operations Director, SoC Computing Day', org: 'NUS Students’ Computing Club', spans: [['2025-11']] },
-  { kind: 'Leadership', role: 'Finance Secretary, Three Student Events', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07'], ['2025-11', '2026-05']], extra: 'Computing Bash, LifeHack and Youth Engagement' },
+  { kind: 'Leadership', top: true, role: 'Operations Director, SoC Computing Day', org: 'NUS Students’ Computing Club', spans: [['2025-11']] },
+  { kind: 'Leadership', top: true, role: 'Finance Secretary, Three Student Events', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07'], ['2025-11', '2026-05']], extra: 'Computing Bash, LifeHack and Youth Engagement' },
   { kind: 'Leadership', role: 'Programmes Head, Freshmen Orientation Week', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07']], extra: 'Also an Orientation Group Leader' },
-  { kind: 'Leadership', role: 'Project Director, SoC Meliorium and Exam Welfare Packs', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-04']] },
+  { kind: 'Leadership', top: true, role: 'Project Director, SoC Meliorium and Exam Welfare Packs', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-04']] },
   { kind: 'Leadership', role: 'Exco Member, EEE Student Ambassadors', org: 'Singapore Polytechnic', spans: [['2023-01', '2024-02']] },
   { kind: 'Leadership', role: 'Student Leader, Peer Tutoring Committee', org: 'Singapore Polytechnic', spans: [['2022-11', '2023-11']], extra: 'One of Five' },
   { kind: 'Leadership', role: 'Treasurer, Strength Athletics', org: 'Singapore Polytechnic', spans: [['2022-03', '2023-03']] },
-  { kind: 'Volunteering', role: 'Silver Generation Ambassador', org: 'Agency for Integrated Care', spans: [['2026-08']] },
-  { kind: 'Volunteering', role: 'Assistant-in-Charge, PH Programming for Kids', org: 'National University of Singapore', spans: [['2025-09', '2026-07'], ['2026-09']] },
+  { kind: 'Volunteering', top: true, role: 'Silver Generation Ambassador', org: 'Agency for Integrated Care', spans: [['2026-08']] },
+  { kind: 'Volunteering', top: true, role: 'Assistant-in-Charge, PH Programming for Kids', org: 'National University of Singapore', spans: [['2025-09', '2026-07'], ['2026-09']] },
   { kind: 'Volunteering', role: 'Senior Volunteer Feeder', org: 'NUS Catcafe', spans: [['2024-12']], extra: 'Senior since Jan 2026' },
   { kind: 'Volunteering', role: 'Laptop Stocktaking Volunteer', org: 'Engineering Good', spans: [['2022-12', '2024-09']] },
   { kind: 'Volunteering', role: 'Peer Tutor', org: 'Singapore Polytechnic', spans: [['2022-05', '2023-11']] },

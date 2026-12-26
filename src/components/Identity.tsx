@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { github, greeting, introduction, linkedin, looking, resume, stats, typed } from '../data'
+import { github, greeting, headline, introduction, linkedin, looking, resume, stats, typed } from '../data'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -103,6 +103,7 @@ export default function Identity() {
         <div className="who">
           <PixelMark />
           <h1>{greeting}</h1>
+          <p className="headline">{headline}</p>
           <Typed />
           <div className="lead">{introduction.map((p) => <p key={p}>{p}</p>)}<p><mark>{looking}</mark></p></div>
           <p className="links">

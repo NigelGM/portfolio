@@ -144,7 +144,7 @@ export default function App() {
         <section id="leadership">
           <div className="frame">
             <h2>Leadership and Volunteering</h2>
-            <p className="sub">What I do outside work and class. Press a group to pick it out.</p>
+            <p className="sub">What I do outside work and class. Press a group to see everything in it.</p>
             <Community />
           </div>
         </section>
