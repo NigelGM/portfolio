@@ -91,13 +91,8 @@ export default function App() {
   const current = useCurrentSection()
   const [palette, setPalette] = useState(false)
   const [assistant, setAssistant] = useState<'match' | 'ask' | null>(null)
-  const [ready, setReady] = useState(false)
+  const ready = __ASSISTANT__
   const [draft, setDraft] = useState<Draft | null>(null)
-
-  // Offer the assistant only when the server says it is set up.
-  useEffect(() => {
-    fetch('/api/assistant').then((r) => (r.ok ? r.json() : null)).then((r) => setReady(r?.ready === true)).catch(() => {})
-  }, [])
 
   // Links such as /#contact arrive before the page is drawn, so jump there once it is.
   // Jump again when the fonts load, because they change the height of the page.

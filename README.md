@@ -82,7 +82,7 @@ The contact form and AI assistant don't work when run this way. They need Vercel
 |---|---|
 | `RESEND_API_KEY` | A Resend key with sending access only |
 | `CONTACT_TO` | The address that receives messages |
-| `ANTHROPIC_API_KEY` | A Claude API key. The assistant stays hidden until this is set |
+| `ANTHROPIC_API_KEY` | A Claude API key. The assistant stays hidden until this is set and the site is rebuilt |
 | `ASSISTANT_MODEL` | Optional. The Claude model to use instead of the default |
 
 ## Project structure

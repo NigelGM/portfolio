@@ -96,11 +96,6 @@ const sameSite = (request: Request) => {
 const clean = (value: unknown) =>
   typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(/[^\P{C}\n\t]/gu, '').replace(/<\/?\s*(visitor_text|facts)[^>]*>/gi, '').trim() : ''
 
-/** Tells the page whether to offer the assistant. */
-export function GET() {
-  return reply(200, { ready: Boolean(process.env.ANTHROPIC_API_KEY) })
-}
-
 export async function POST(request: Request) {
   if (!sameSite(request)) return reply(403, { error: 'Not allowed' })
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'Not allowed' })

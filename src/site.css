@@ -425,7 +425,7 @@ fieldset input:focus-visible + span { outline: 3px solid var(--link); outline-of
 .fits li, .gaps li { padding: 12px 0; border-top: 1px solid var(--rule); }
 .fits b, .gaps b { display: block; font-weight: 640; }
 .gaps span { color: var(--muted); }
-.fits a, .turn-links a { font-weight: 600; white-space: nowrap; }
+.fits a, .turn-links a { font-weight: 600; }
 .turn { padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .turn .q { margin-bottom: 6px; color: var(--link); font-weight: 640; }
 .turn-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 10px; }
