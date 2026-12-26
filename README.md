@@ -1,32 +1,95 @@
-# Nigel Gabriel Morais: portfolio
+# Nigel Gabriel Morais | Portfolio
 
-My portfolio site, with three projects you can try in the page: **Rally**, **ClinicConnect** and **Securify**.
+An interactive portfolio where visitors can try my projects in the page, not just read about them.
 
-Built with React, TypeScript, Vite and Three.js.
+**[View the live site](https://nigelgm.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/nigelmorais) · [Get in touch](https://nigelgm.vercel.app/#contact)
 
-## Run it
+<a href="https://nigelgm.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/preview-light.webp">
+    <img src="docs/preview-dark.webp" alt="The top of the portfolio, with an introduction beside a table of key facts">
+  </picture>
+</a>
 
-You need Node 22.
+## About me
 
-```
+I study Information Security at the National University of Singapore, and I'm the co-founder and CTO of Rally. I'm looking for a **July to December 2027 internship** or a **full-time Software Engineer role**.
+
+## Featured projects
+
+| Project | What it does | My role | Links |
+|---|---|---|---|
+| **Rally** | Helps people in Singapore meet in person through small group plans | Co-founder and CTO | [Live app](https://rally-sg.vercel.app) |
+| **ClinicConnect** | Lets triage coordinators manage patients by typing or clicking | Software Engineer, in a student team | [Code](https://github.com/AY2526S2-CS2103-F11-4/tp) · [Project site](https://ay2526s2-cs2103-f11-4.github.io/tp/) |
+| **Securify** | Checks Android and iOS apps for security problems | Core Developer | [See it on the site](https://nigelgm.vercel.app/#securify) |
+
+![The Rally section, with an animated tour of the app playing in a phone](docs/rally-tour.webp)
+
+## What's in the site
+
+- **Animated app tour:** real Rally screens play in a phone, with scrolling, taps and typing. Visitors can pause it or jump to any step.
+- **Interactive demos:** a 3D island for Rally, a patient list for ClinicConnect and a sample scan for Securify.
+- **Command menu:** press `Ctrl K` to reach any section, project or link.
+- **Works for everyone:** phone and desktop layouts, light and dark themes, reduced-motion support, and a still image where 3D isn't available.
+- **Loads only what's needed:** the 3D code is downloaded only when someone opens that demo.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Interface | React 19, TypeScript, CSS |
+| 3D | Three.js with React Three Fiber |
+| Build | Vite |
+| Contact form | Vercel Functions, Resend |
+| Hosting | Vercel, deployed on every push to `main` |
+
+## Security
+
+The contact form is the only part of the site that accepts input, so it gets the most care:
+
+- **No secrets in the browser.** The email key and receiving address are stored only in the host's settings.
+- **Limited by design.** The server sends plain text to one fixed address, so the form can't be used to email anyone else.
+- **Checked input.** Requests from other websites are refused, and every field is validated and limited in length.
+- **Protected from flooding.** Limits apply in both the function and the host's firewall, and a hidden field catches simple bots.
+- **Strict headers.** A Content Security Policy lets the page load scripts and send data only to its own address.
+
+See [`api/contact.ts`](api/contact.ts) and [`vercel.json`](vercel.json).
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.
+
+```bash
+git clone https://github.com/NigelGM/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-`npm run build` type-checks the code and writes the finished site to `dist/`.
-
-## Where things are
-
-| Path | What it holds |
+| Command | What it does |
 |---|---|
-| `src/data.ts` | Almost all the text on the site |
-| `src/components` | The page sections and the project demos |
-| `src/site.css` | Colours, type and layout |
-| `api/contact.ts` | Sends contact form messages, on the server |
-| `vercel.json` | Security headers used on the live site |
+| `npm run dev` | Starts the site locally and updates it as you edit |
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Serves the finished build |
 
-## Contact form
+The contact form doesn't send messages when run this way. It needs Vercel and these two settings:
 
-The form needs two settings on the host: `RESEND_API_KEY`, and `CONTACT_TO` for the address that receives messages. Never commit their values. Without them, or when running locally, the form says so and points to LinkedIn.
+| Setting | Value |
+|---|---|
+| `RESEND_API_KEY` | A Resend key with sending access only |
+| `CONTACT_TO` | The address that receives messages |
 
-Product logos in the skills section belong to their owners.
+## Project structure
+
+```
+api/contact.ts     Sends contact form messages, on the server
+public/            Images, résumé and icons
+src/data.ts        Almost all the text on the site
+src/components/    Page sections and project demos
+src/site.css       Colours, type and layout
+vercel.json        Security headers and hosting settings
+```
+
+## Credits
+
+Set in [IBM Plex](https://www.ibm.com/plex/). Skill logos come from Simple Icons, Material Design Icons and Devicon, and belong to their owners.

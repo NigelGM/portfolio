@@ -61,6 +61,17 @@ export default function App() {
   const current = useCurrentSection()
   const [palette, setPalette] = useState(false)
 
+  // Links such as /#contact arrive before the page is drawn, so jump there once it is.
+  // Jump again when the fonts load, because they change the height of the page.
+  useEffect(() => {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
+    if (!target) return
+    const jump = () => target.scrollIntoView({ behavior: 'instant' })
+    jump()
+    const landed = scrollY
+    document.fonts.ready.then(() => { if (Math.abs(scrollY - landed) < 4) jump() })
+  }, [])
+
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((v) => !v) }
