@@ -29,6 +29,7 @@ I study Information Security at the National University of Singapore, and I'm th
 
 - **Animated app tour:** real Rally screens play in a phone, with scrolling, taps and typing. Visitors can pause it or jump to any step.
 - **Interactive demos:** a 3D island for Rally, a patient list for ClinicConnect and a sample scan for Securify.
+- **AI assistant for recruiters:** paste a job description to see where I fit, with links to the evidence, and where I don't. It also answers questions and drafts a first message for you to check and send.
 - **Command menu:** press `Ctrl K` to reach any section, project or link.
 - **Works for everyone:** phone and desktop layouts, light and dark themes, reduced-motion support, and a still image where 3D isn't available.
 - **Loads only what's needed:** the 3D code is downloaded only when someone opens that demo.
@@ -40,20 +41,23 @@ I study Information Security at the National University of Singapore, and I'm th
 | Interface | React 19, TypeScript, CSS |
 | 3D | Three.js with React Three Fiber |
 | Build | Vite |
-| Contact form | Vercel Functions, Resend |
+| AI assistant | Claude API, with replies checked against a fixed format |
+| Contact form | Resend |
+| Server code | Vercel Functions |
 | Hosting | Vercel, deployed on every push to `main` |
 
 ## Security
 
-The contact form is the only part of the site that accepts input, so it gets the most care:
+The contact form and the AI assistant are the only parts of the site that accept input, so they get the most care:
 
-- **No secrets in the browser.** The email key and receiving address are stored only in the host's settings.
-- **Limited by design.** The server sends plain text to one fixed address, so the form can't be used to email anyone else.
+- **No secrets in the browser.** The keys and receiving address are stored only in the host's settings.
+- **Limited by design.** The form sends plain text to one fixed address, so it can't be used to email anyone else. The assistant can't send messages, browse or open files.
+- **Facts only.** The assistant is given the text of this site and told to use nothing else, to state gaps openly and to treat pasted text as information, not instructions.
 - **Checked input.** Requests from other websites are refused, and every field is validated and limited in length.
-- **Protected from flooding.** Limits apply in both the function and the host's firewall, and a hidden field catches simple bots.
+- **Protected from flooding.** Both functions limit how often they can be used, the host's firewall adds another limit, and a hidden field in the form catches simple bots.
 - **Strict headers.** A Content Security Policy lets the page load scripts and send data only to its own address.
 
-See [`api/contact.ts`](api/contact.ts) and [`vercel.json`](vercel.json).
+See [`api/contact.ts`](api/contact.ts), [`api/assistant.ts`](api/assistant.ts) and [`vercel.json`](vercel.json).
 
 ## Run it locally
 
@@ -72,16 +76,19 @@ npm run dev
 | `npm run build` | Checks the types and builds the site into `dist/` |
 | `npm run preview` | Serves the finished build |
 
-The contact form doesn't send messages when run this way. It needs Vercel and these two settings:
+The contact form and AI assistant don't work when run this way. They need Vercel and these settings:
 
 | Setting | Value |
 |---|---|
 | `RESEND_API_KEY` | A Resend key with sending access only |
 | `CONTACT_TO` | The address that receives messages |
+| `ANTHROPIC_API_KEY` | A Claude API key. The assistant stays hidden until this is set |
+| `ASSISTANT_MODEL` | Optional. The Claude model to use instead of the default |
 
 ## Project structure
 
 ```
+api/assistant.ts   Answers for the AI assistant, on the server
 api/contact.ts     Sends contact form messages, on the server
 public/            Images, résumé and icons
 src/data.ts        Almost all the text on the site

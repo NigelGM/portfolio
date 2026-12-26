@@ -96,7 +96,7 @@ function Clock() {
   return <span className="dim">{time}</span>
 }
 
-export default function Identity() {
+export default function Identity({ onMatch }: { onMatch?: () => void }) {
   return (
     <section id="identity" className="identity">
       <GridLights />
@@ -108,6 +108,7 @@ export default function Identity() {
           <div className="lead">{introduction.map((p) => <p key={p}><Rich>{p}</Rich></p>)}<p><mark>{looking}</mark></p></div>
           <p className="links">
             <a className="btn" href="#contact">Contact Me</a>
+            {onMatch && <button className="btn plain" type="button" onClick={onMatch}>Match Me to a Role</button>}
             <a href={resume} download>Résumé</a>
             <a href={github}>GitHub</a>
             <a href={linkedin}>LinkedIn</a>

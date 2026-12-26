@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { github, linkedin, lookingFor, resume } from '../data'
+import type { Draft } from './Assistant'
 
 const topics = ['Job Opportunity', 'Project', 'Enquiries']
 
@@ -9,7 +10,7 @@ type State = 'ready' | 'sending' | 'sent' | 'failed'
  * Messages go to api/contact.ts, which holds the email key and my address on the server.
  * Neither reaches the browser. If delivery fails, the message stays in the box and LinkedIn is offered instead.
  */
-export default function Contact() {
+export default function Contact({ draft }: { draft: Draft | null }) {
   const [topic, setTopic] = useState(topics[0])
   const [name, setName] = useState('')
   const [from, setFrom] = useState('')
@@ -17,6 +18,19 @@ export default function Contact() {
   const [trap, setTrap] = useState('')
   const [state, setState] = useState<State>('ready')
   const [note, setNote] = useState('')
+  const [drafted, setDrafted] = useState(false)
+  const box = useRef<HTMLTextAreaElement>(null)
+
+  // A message drafted by the AI assistant. Anything already typed is kept above it.
+  useEffect(() => {
+    if (!draft) return
+    setTopic(draft.topic)
+    setMessage((m) => (m.trim() ? `${m.trim()}\n\n${draft.message}` : draft.message))
+    setDrafted(true)
+    setState('ready')
+    document.getElementById('contact')?.scrollIntoView()
+    box.current?.focus({ preventScroll: true })
+  }, [draft])
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -35,6 +49,7 @@ export default function Contact() {
       setState('sent')
       setNote(`Thanks, ${name.trim()}. Your message is on its way, and I’ll get back to you soon.`)
       setMessage('')
+      setDrafted(false)
     } catch {
       setState('failed')
       setNote(busy
@@ -56,7 +71,8 @@ export default function Contact() {
           <label className="row" htmlFor="contact-name">Your Name<input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100} required /></label>
           <label className="row" htmlFor="contact-email">Your Email<input id="contact-email" type="email" value={from} onChange={(e) => setFrom(e.target.value)} autoComplete="email" maxLength={200} required /></label>
         </div>
-        <label className="row" htmlFor="contact-message">Message<textarea id="contact-message" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={5000} required /></label>
+        <label className="row" htmlFor="contact-message">Message<textarea ref={box} id="contact-message" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={5000} required /></label>
+        {drafted && <p className="drafted">The AI assistant drafted this. Please check and edit it before you send it.</p>}
         {/* Hidden from people. Only bots fill it in. */}
         <input className="trap" type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
         {state === 'failed' && <p className="status failed" role="alert">{note}</p>}

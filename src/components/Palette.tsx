@@ -6,12 +6,16 @@ const go = (id: string) => () => { document.getElementById(id)?.scrollIntoView()
 const visit = (url: string) => () => { window.open(url, '_blank', 'noopener') }
 
 /** A command line for the whole site. Opens with Ctrl K or the round button. */
-export default function Palette({ open, setOpen, toggleTheme }: { open: boolean; setOpen: (v: boolean) => void; toggleTheme: () => void }) {
+export default function Palette({ open, setOpen, toggleTheme, openAssistant }: { open: boolean; setOpen: (v: boolean) => void; toggleTheme: () => void; openAssistant?: (m: 'match' | 'ask') => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
 
   const commands: Command[] = [
+    ...(openAssistant ? [
+      { label: 'Match Nigel to a Role', hint: 'AI', run: () => openAssistant('match') },
+      { label: 'Ask the AI Assistant', hint: 'AI', run: () => openAssistant('ask') },
+    ] : []),
     ...sections.map((s) => ({ label: s.label, hint: 'Section', run: go(s.id) })),
     ...Object.values(projects).map((p) => ({ label: p.name, hint: 'Project', run: go(p.id) })),
     ...work.map((w) => ({ label: w.title, hint: 'Work', run: go(w.id) })),

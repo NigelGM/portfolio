@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { education, projects, sections, work, type Project } from './data'
+import Assistant, { type Draft } from './components/Assistant'
 import ClinicDemo from './components/ClinicDemo'
 import Community from './components/Community'
 import Contact from './components/Contact'
@@ -89,6 +90,14 @@ function RallyFeature() {
 export default function App() {
   const current = useCurrentSection()
   const [palette, setPalette] = useState(false)
+  const [assistant, setAssistant] = useState<'match' | 'ask' | null>(null)
+  const [ready, setReady] = useState(false)
+  const [draft, setDraft] = useState<Draft | null>(null)
+
+  // Offer the assistant only when the server says it is set up.
+  useEffect(() => {
+    fetch('/api/assistant').then((r) => (r.ok ? r.json() : null)).then((r) => setReady(r?.ready === true)).catch(() => {})
+  }, [])
 
   // Links such as /#contact arrive before the page is drawn, so jump there once it is.
   // Jump again when the fonts load, because they change the height of the page.
@@ -130,7 +139,7 @@ export default function App() {
       </div>
 
       <main>
-        <Identity />
+        <Identity onMatch={ready ? () => setAssistant('match') : undefined} />
 
         <section id="projects">
           <div className="frame">
@@ -180,15 +189,17 @@ export default function App() {
           <div className="frame">
             <h2>Contact Me</h2>
             <p className="sub">Hiring, building something or just curious? I’d like to hear from you.</p>
-            <Contact />
+            <Contact draft={draft} />
           </div>
         </section>
       </main>
 
-      <button className="prompt" type="button" onClick={() => setPalette(true)} aria-label="Open the command line">
+      <button className={`prompt${ready ? ' ask-ai' : ''}`} type="button" onClick={() => (ready ? setAssistant('ask') : setPalette(true))} aria-label={ready ? 'Ask the AI assistant' : 'Open the command line'}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12.500 17.500H19" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {ready && <span>Ask AI</span>}
       </button>
-      <Palette open={palette} setOpen={setPalette} toggleTheme={toggleTheme} />
+      <Palette open={palette} setOpen={setPalette} toggleTheme={toggleTheme} openAssistant={ready ? setAssistant : undefined} />
+      {ready && <Assistant open={assistant} setOpen={setAssistant} onDraft={setDraft} />}
     </>
   )
 }

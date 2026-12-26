@@ -261,3 +261,13 @@ export const community: Role[] = [
   { kind: 'Communities', role: 'Youth Wing Member', org: 'ISC2 Singapore Chapter', spans: [['2024-08', '2025-08']] },
   { kind: 'Communities', role: 'Member', org: 'NUS Hackers', spans: [['2024-06', '2025-06']] },
 ]
+
+/* ---------- Places the AI assistant can point to ---------- */
+
+export const places: { id: string; name: string }[] = [
+  ...Object.values(projects).map((p) => ({ id: p.id, name: p.name })),
+  ...[...work, ...education].map((s) => ({ id: s.id, name: s.title })),
+  { id: 'skills', name: 'Skills' },
+  { id: 'leadership', name: 'Leadership and Volunteering' },
+  { id: 'contact', name: 'Contact' },
+]
