@@ -14,12 +14,22 @@ const PER_SERVER = 20 // messages from everyone in each window
 // Kept in memory, so it covers one running copy of this function. A rate limit in the host's firewall should back it up.
 const recent = new Map<string, number[]>()
 
-function tooMany(who: string, limit: number, now: number) {
-  const times = (recent.get(who) ?? []).filter((t) => now - t < WINDOW)
-  if (times.length >= limit) return true
-  recent.set(who, [...times, now])
-  if (recent.size > 2000) for (const [key, value] of recent) if (now - value[value.length - 1] > WINDOW) recent.delete(key)
+/** Counts this attempt, unless the visitor or everyone together has already reached the limit. */
+function tooMany(visitor: string, now: number) {
+  const limits = [{ who: `visitor ${visitor}`, max: PER_VISITOR }, { who: 'everyone', max: PER_SERVER }]
+    .map((l) => ({ ...l, times: (recent.get(l.who) ?? []).filter((t) => now - t < WINDOW) }))
+  if (limits.some((l) => l.times.length >= l.max)) return true
+  for (const l of limits) recent.set(l.who, [...l.times, now])
+  if (recent.size > 2000) for (const [key, value] of recent) if (!value.length || now - value[value.length - 1] > WINDOW) recent.delete(key)
   return false
+}
+/** An outage isn't the visitor's fault, so it doesn't use up their messages. */
+function giveBack(visitor: string, now: number) {
+  for (const who of [`visitor ${visitor}`, 'everyone']) {
+    const times = recent.get(who) ?? []
+    const at = times.indexOf(now)
+    recent.set(who, times.filter((_, i) => i !== at))
+  }
 }
 
 const reply = (status: number, error?: string) =>
@@ -40,7 +50,8 @@ const sameSite = (request: Request) => {
 export async function POST(request: Request) {
   if (!sameSite(request)) return reply(403, 'Not allowed')
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, 'Not allowed')
-  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return reply(413, 'Too long')
+  // The size header counts bytes, and a character can take three, as in Chinese or Tamil.
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY * 3) return reply(413, 'Too long')
 
   let data: Record<string, unknown>
   try {
@@ -52,7 +63,11 @@ export async function POST(request: Request) {
     return reply(400, 'Not readable')
   }
 
-  if (data.website) return reply(200) // Only bots fill in the hidden field. Let them think it worked.
+  // Only bots fill in the hidden field. Let them think it worked, but leave a trace in case it was a person's form filler.
+  if (data.reference) {
+    console.error('Dropped a message: the hidden field was filled in')
+    return reply(200)
+  }
 
   const topic = TOPICS.find((t) => t === data.topic)
   const name = line(data.name, 100)
@@ -64,7 +79,7 @@ export async function POST(request: Request) {
 
   const now = Date.now()
   const visitor = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-  if (tooMany(`visitor ${visitor}`, PER_VISITOR, now) || tooMany('everyone', PER_SERVER, now)) return reply(429, 'Too many messages')
+  if (tooMany(visitor, now)) return reply(429, 'Too many messages')
 
   const key = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO
@@ -89,11 +104,13 @@ export async function POST(request: Request) {
     })
     if (!sent.ok) {
       console.error('Resend refused the message:', sent.status)
+      if (sent.status >= 500) giveBack(visitor, now)
       return reply(502, 'Not delivered')
     }
     return reply(200)
   } catch {
     console.error('Resend could not be reached')
+    giveBack(visitor, now)
     return reply(502, 'Not delivered')
   }
 }

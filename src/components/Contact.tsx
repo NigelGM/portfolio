@@ -41,7 +41,7 @@ export default function Contact({ draft }: { draft: Draft | null }) {
       const reply = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, name: name.trim(), email: from.trim(), message: message.trim(), website: trap }),
+        body: JSON.stringify({ topic, name: name.trim(), email: from.trim(), message: message.trim(), reference: trap }),
         signal: AbortSignal.timeout(15000),
       })
       busy = reply.status === 429
@@ -73,8 +73,8 @@ export default function Contact({ draft }: { draft: Draft | null }) {
         </div>
         <label className="row" htmlFor="contact-message">Message<textarea ref={box} id="contact-message" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={5000} required /></label>
         {drafted && <p className="drafted">The AI assistant drafted this. Please check and edit it before you send it.</p>}
-        {/* Hidden from people. Only bots fill it in. */}
-        <input className="trap" type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+        {/* Hidden from people. Only bots fill it in. The name is one that form fillers don't look for. */}
+        <input className="trap" type="text" name="reference" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
         {state === 'failed' && <p className="status failed" role="alert">{note}</p>}
         <div className="send">
           <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : state === 'failed' ? 'Try Again' : 'Send Message'}</button>

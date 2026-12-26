@@ -77,11 +77,13 @@ const Answer = z.object({
 /* ---------- Limits, as in contact.ts ---------- */
 
 const recent = new Map<string, number[]>()
-function tooMany(who: string, limit: number, now: number) {
-  const times = (recent.get(who) ?? []).filter((t) => now - t < WINDOW)
-  if (times.length >= limit) return true
-  recent.set(who, [...times, now])
-  if (recent.size > 2000) for (const [key, value] of recent) if (now - value[value.length - 1] > WINDOW) recent.delete(key)
+/** Counts this attempt, unless the visitor or everyone together has already reached the limit. */
+function tooMany(visitor: string, now: number) {
+  const limits = [{ who: `visitor ${visitor}`, max: PER_VISITOR }, { who: 'everyone', max: PER_SERVER }]
+    .map((l) => ({ ...l, times: (recent.get(l.who) ?? []).filter((t) => now - t < WINDOW) }))
+  if (limits.some((l) => l.times.length >= l.max)) return true
+  for (const l of limits) recent.set(l.who, [...l.times, now])
+  if (recent.size > 2000) for (const [key, value] of recent) if (!value.length || now - value[value.length - 1] > WINDOW) recent.delete(key)
   return false
 }
 const reply = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -92,14 +94,15 @@ const sameSite = (request: Request) => {
     return false
   }
 }
-/** Readable text only, and no way to close the tag that marks it as the visitor's. */
+/** Readable text only, and no way to close the tag that marks it as the visitor's. Swapping the bracket, unlike removing the tag, can't join up a new one. */
 const clean = (value: unknown) =>
-  typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(/[^\P{C}\n\t]/gu, '').replace(/<\/?\s*(visitor_text|facts)[^>]*>/gi, '').trim() : ''
+  typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(/[^\P{C}\n\t]/gu, '').replace(/<(?=[\s/]*(?:visitor_text|facts))/gi, '‹').trim() : ''
 
 export async function POST(request: Request) {
   if (!sameSite(request)) return reply(403, { error: 'Not allowed' })
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { error: 'Not allowed' })
-  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return reply(413, { error: 'Too long' })
+  // The size header counts bytes, and a character can take three, as in Chinese or Tamil.
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY * 3) return reply(413, { error: 'Too long' })
 
   let data: Record<string, unknown>
   try {
@@ -119,31 +122,37 @@ export async function POST(request: Request) {
 
   const now = Date.now()
   const visitor = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-  if (tooMany(`visitor ${visitor}`, PER_VISITOR, now) || tooMany('everyone', PER_SERVER, now)) return reply(429, { error: 'Too many questions' })
+  if (tooMany(visitor, now)) return reply(429, { error: 'Too many questions' })
   if (!process.env.ANTHROPIC_API_KEY) return reply(503, { error: 'Not set up' })
 
   const model = process.env.ASSISTANT_MODEL || 'claude-opus-5-6'
+  const haiku = model.startsWith('claude-haiku')
+  const format = betaZodOutputFormat(mode === 'match' ? Match : Answer)
   const content = mode === 'match'
     ? `Compare this role with the facts about Nigel.\n<visitor_text>\n${text}\n</visitor_text>`
     : `${earlier.length ? `Earlier in this chat:\n<visitor_text>\n${earlier.join('\n')}\n</visitor_text>\n\n` : ''}Answer this question about Nigel.\n<visitor_text>\n${text}\n</visitor_text>`
 
   try {
-    const result = await new Anthropic().beta.messages.parse({
+    const result = await new Anthropic().beta.messages.create({
       model,
       max_tokens: 6000,
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content }],
-      output_config: { effort: mode === 'match' ? 'medium' : 'low', format: betaZodOutputFormat(mode === 'match' ? Match : Answer) },
+      output_config: { effort: mode === 'match' ? 'medium' : 'low', format },
       // If a safety check stops the first model, another one answers. Haiku doesn't support this.
-      ...(model.startsWith('claude-haiku') ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
-    }, { timeout: 50_000, maxRetries: 1 })
+      betas: ['structured-outputs-2025-12-15', ...(haiku ? [] : ['server-side-fallback-2026-07-01'])],
+      ...(haiku ? {} : { fallbacks: 'default' as const }),
+      // No second try: it wouldn't finish before the host's 60 seconds are up, and could still be charged.
+    }, { timeout: 50_000, maxRetries: 0 })
 
+    // Check why it stopped before reading the answer, because a stopped answer can be cut off partway.
     if (result.stop_reason === 'refusal') return reply(422, { error: 'Cannot help with that' })
-    if (result.stop_reason !== 'end_turn' || !result.parsed_output) {
+    const last = result.content.findLast((block) => block.type === 'text')
+    if (result.stop_reason !== 'end_turn' || !last) {
       console.error('Assistant stopped early:', result.stop_reason)
       return reply(502, { error: 'No answer' })
     }
-    return reply(200, result.parsed_output)
+    return reply(200, format.parse(last.text))
   } catch (error) {
     // Never log what the visitor wrote.
     if (error instanceof Anthropic.RateLimitError) return reply(503, { error: 'Busy' })
