@@ -1,0 +1,156 @@
+import { useEffect, useState } from 'react'
+import { education, projects, sections, work, type Project } from './data'
+import ClinicDemo from './components/ClinicDemo'
+import Community from './components/Community'
+import Contact from './components/Contact'
+import Identity from './components/Identity'
+import Palette from './components/Palette'
+import RallyDemo from './components/RallyDemo'
+import RallySafety from './components/RallySafety'
+import RallyTour from './components/RallyTour'
+import Rich from './components/Rich'
+import SecurifyDemo from './components/SecurifyDemo'
+import Skills from './components/Skills'
+import Stem from './components/Stem'
+import Views, { type View } from './components/Views'
+
+/** Which section is being read, for the navigation and the ruler. */
+function useCurrentSection() {
+  const [current, setCurrent] = useState('top')
+  useEffect(() => {
+    const update = () => {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+      const passed = sections.slice(1).filter((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * 0.4)
+      setCurrent(atEnd ? 'contact' : (passed.at(-1)?.id ?? 'top'))
+    }
+    update()
+    addEventListener('scroll', update, { passive: true })
+    addEventListener('resize', update)
+    return () => { removeEventListener('scroll', update); removeEventListener('resize', update) }
+  }, [])
+  return current
+}
+
+function toggleTheme() {
+  const root = document.documentElement
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  root.dataset.theme = theme
+  try { localStorage.setItem('theme', theme) } catch { /* private browsing */ }
+}
+
+function ProjectSheet({ project, views }: { project: Project; views: View[] }) {
+  return (
+    <article id={project.id} className="project">
+      <div className="about">
+        <h3>{project.name}</h3>
+        <p className="meta">{project.meta}</p>
+        {project.tagline && <p className="tagline">{project.tagline}</p>}
+        <p className="intro">{project.intro}</p>
+        {project.why && (
+          <p className="why"><b>{project.why.figure}</b><span>{project.why.text} <a href={project.why.url}>{project.why.source}</a></span></p>
+        )}
+        <ul className="points">{project.points.map((p) => <li key={p}><Rich>{p}</Rich></li>)}</ul>
+        {project.links && <p className="links">{project.links.map((l, i) => <a key={l.url} className={i ? '' : 'btn'} href={l.url}>{l.label}</a>)}</p>}
+      </div>
+      <Views views={views} />
+    </article>
+  )
+}
+
+export default function App() {
+  const current = useCurrentSection()
+  const [palette, setPalette] = useState(false)
+
+  useEffect(() => {
+    const keys = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((v) => !v) }
+    }
+    addEventListener('keydown', keys)
+    return () => removeEventListener('keydown', keys)
+  }, [])
+
+  return (
+    <>
+      <a className="skip" href="#projects">Skip to projects</a>
+      <header>
+        <div className="frame">
+          <a className="brand" href="#top">Nigel Gabriel Morais</a>
+          <nav aria-label="Sections">
+            {sections.slice(1).map((s) => <a key={s.id} href={`#${s.id}`} aria-current={current === s.id || undefined}>{s.label}</a>)}
+          </nav>
+          <button className="keys" type="button" onClick={() => setPalette(true)} aria-label="Menu, or press Ctrl K"><kbd>Ctrl</kbd><kbd>K</kbd><span>Menu</span></button>
+          <button className="round" type="button" onClick={toggleTheme} aria-label="Switch between light and dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div className="ruler" aria-hidden="true">
+        {sections.map((s) => <a key={s.id} href={`#${s.id}`} tabIndex={-1} className={current === s.id ? 'here' : ''}>{s.label}</a>)}
+      </div>
+
+      <main>
+        <Identity />
+
+        <section id="projects">
+          <div className="frame">
+            <h2>Projects</h2>
+            <ProjectSheet project={projects.rally} views={[
+              { label: 'App tour', note: 'Real screens, sample people', content: <RallyTour /> },
+              { label: 'Try a sketch', note: 'Sample quests', content: <RallyDemo /> },
+              { label: 'Safety', note: 'Sample chat', content: <RallySafety /> },
+            ]} />
+            <ProjectSheet project={projects.clinic} views={[
+              { label: 'Try a sketch', note: 'Sample patients', content: <ClinicDemo /> },
+              { label: 'Real app', note: 'Sample patients', content: <img className="shot" src="./clinicconnect.webp" width="1279" height="968" loading="lazy" alt="ClinicConnect on a desktop: a command box at the top, and a patient list below with urgency labels such as Extreme and High" /> },
+            ]} />
+            <ProjectSheet project={projects.securify} views={[{ label: 'Try a sketch', note: 'Sample result', content: <SecurifyDemo /> }]} />
+          </div>
+        </section>
+
+        <section id="skills">
+          <div className="frame">
+            <h2>Skills</h2>
+            <p className="sub">What I use in my work. Point at or tap a logo to see its name and how I use it.</p>
+            <Skills />
+          </div>
+        </section>
+
+        <section id="work">
+          <div className="frame">
+            <h2>Work experience</h2>
+            <Stem shoots={work} root="Started June 2022" next={<><h3>What’s next?</h3><p>I’m ready to bring what I’ve learnt building Rally to a July to December 2027 internship or a full-time Software Engineer role. <a href="#contact">Contact me</a></p></>} />
+          </div>
+        </section>
+
+        <section id="education">
+          <div className="frame">
+            <h2>Education</h2>
+            <Stem shoots={education} root="Started April 2021" />
+          </div>
+        </section>
+
+        <section id="leadership">
+          <div className="frame">
+            <h2>Leadership and volunteering</h2>
+            <p className="sub">What I do outside work and class. Press a group to pick it out.</p>
+            <Community />
+          </div>
+        </section>
+
+        <section id="contact">
+          <div className="frame">
+            <h2>Contact me</h2>
+            <p className="sub">Hiring, building something or just curious? I’d like to hear from you.</p>
+            <Contact />
+          </div>
+        </section>
+      </main>
+
+      <button className="prompt" type="button" onClick={() => setPalette(true)} aria-label="Open the command line">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12.500 17.500H19" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      <Palette open={palette} setOpen={setPalette} toggleTheme={toggleTheme} />
+    </>
+  )
+}
