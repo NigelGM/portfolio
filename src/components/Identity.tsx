@@ -5,7 +5,7 @@ import Rich from './Rich'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Squares of the background grid light up under the pointer, and a few blink on their own. */
+/** A few squares of the background grid light up on their own. */
 function GridLights() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -17,8 +17,8 @@ function GridLights() {
     const lit = new Map<string, { x: number; y: number; life: number; accent: boolean }>()
     let frame = 0
     let visible = true
-    const light = (x: number, y: number, life = 1) => {
-      lit.set(`${x},${y}`, { x, y, life, accent: (x * 7 + y * 13) % 5 === 0 })
+    const light = (x: number, y: number) => {
+      lit.set(`${x},${y}`, { x, y, life: 0.6, accent: (x * 7 + y * 13) % 5 === 0 })
       if (!frame && visible) frame = requestAnimationFrame(draw)
     }
     const draw = () => {
@@ -36,30 +36,23 @@ function GridLights() {
       if (lit.size && visible) frame = requestAnimationFrame(draw)
     }
     const resize = () => { canvas.width = host.clientWidth; canvas.height = host.clientHeight }
-    const move = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect()
-      light(Math.floor((e.clientX - r.left) / CELL), Math.floor((e.clientY - r.top) / CELL))
-    }
     const ro = new ResizeObserver(resize)
     ro.observe(host)
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && lit.size && !frame) frame = requestAnimationFrame(draw) })
     io.observe(host)
-    host.addEventListener('pointermove', move)
-    const blink = setInterval(() => { if (visible) light(Math.floor(Math.random() * (canvas.width / CELL)), Math.floor(Math.random() * (canvas.height / CELL)), 0.6) }, 700)
-    return () => { ro.disconnect(); io.disconnect(); clearInterval(blink); cancelAnimationFrame(frame); host.removeEventListener('pointermove', move) }
+    const blink = setInterval(() => { if (visible) light(Math.floor(Math.random() * (canvas.width / CELL)), Math.floor(Math.random() * (canvas.height / CELL))) }, 700)
+    return () => { ro.disconnect(); io.disconnect(); clearInterval(blink); cancelAnimationFrame(frame) }
   }, [])
   return <canvas ref={ref} className="lights" aria-hidden="true" />
 }
 
-/** An N made of pixels. Hover or tap a pixel to flip it. */
+/** An N made of pixels. */
 const N = ['1100011', '1110011', '1110011', '1111011', '1101111', '1100111', '1100011'].join('')
 function PixelMark() {
-  const [bits, setBits] = useState(() => [...N].map((b) => b === '1'))
-  const flip = (i: number) => setBits((b) => b.map((v, k) => (k === i ? !v : v)))
   return (
-    <svg className="mark" viewBox="0 0 9 9" role="img" aria-label="The letter N, drawn in pixels" onPointerLeave={() => setTimeout(() => setBits([...N].map((b) => b === '1')), 900)}>
+    <svg className="mark" viewBox="0 0 9 9" role="img" aria-label="The letter N, drawn in pixels">
       <rect width="9" height="9" className="mark-bg" />
-      {bits.map((on, i) => <rect key={i} x={1 + (i % 7)} y={1 + Math.floor(i / 7)} width="1" height="1" className={on ? 'on' : 'off'} onPointerEnter={() => flip(i)} />)}
+      {[...N].map((bit, i) => <rect key={i} x={1 + (i % 7)} y={1 + Math.floor(i / 7)} width="1" height="1" className={bit === '1' ? 'on' : 'off'} />)}
     </svg>
   )
 }
