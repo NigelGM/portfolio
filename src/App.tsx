@@ -107,15 +107,15 @@ export default function App() {
           <div className="frame">
             <h2>Projects</h2>
             <ProjectSheet project={projects.rally} views={[
-              { label: 'App tour', note: 'Real screens, sample people', content: <RallyTour /> },
-              { label: 'Try a sketch', note: 'Sample quests', content: <RallyDemo /> },
-              { label: 'Safety', note: 'Sample chat', content: <RallySafety /> },
+              { label: 'App Tour', note: 'Real Screens, Sample People', content: <RallyTour /> },
+              { label: 'Try a Sketch', note: 'Sample Quests', content: <RallyDemo /> },
+              { label: 'Safety', note: 'Sample Chat', content: <RallySafety /> },
             ]} />
             <ProjectSheet project={projects.clinic} views={[
-              { label: 'Try a sketch', note: 'Sample patients', content: <ClinicDemo /> },
-              { label: 'Real app', note: 'Sample patients', content: <img className="shot" src="./clinicconnect.webp" width="1279" height="968" loading="lazy" alt="ClinicConnect on a desktop: a command box at the top, and a patient list below with urgency labels such as Extreme and High" /> },
+              { label: 'Try a Sketch', note: 'Sample Patients', content: <ClinicDemo /> },
+              { label: 'Real App', note: 'Sample Patients', content: <img className="shot" src="./clinicconnect.webp" width="1279" height="968" loading="lazy" alt="ClinicConnect on a desktop: a command box at the top, and a patient list below with urgency labels such as Extreme and High" /> },
             ]} />
-            <ProjectSheet project={projects.securify} views={[{ label: 'Try a sketch', note: 'Sample result', content: <SecurifyDemo /> }]} />
+            <ProjectSheet project={projects.securify} views={[{ label: 'Try a Sketch', note: 'Sample Result', content: <SecurifyDemo /> }]} />
           </div>
         </section>
 
@@ -129,8 +129,8 @@ export default function App() {
 
         <section id="work">
           <div className="frame">
-            <h2>Work experience</h2>
-            <Stem shoots={work} root="Started June 2022" next={<><h3>What’s next?</h3><p>I’m ready to bring what I’ve learnt building Rally to a July to December 2027 internship or a full-time Software Engineer role. <a href="#contact">Contact me</a></p></>} />
+            <h2>Work Experience</h2>
+            <Stem shoots={work} root="Started June 2022" next={<><h3>What’s Next?</h3><p>I’m ready to bring what I’ve learnt building Rally to a July to December 2027 internship or a full-time Software Engineer role. <a href="#contact">Contact Me</a></p></>} />
           </div>
         </section>
 
@@ -143,7 +143,7 @@ export default function App() {
 
         <section id="leadership">
           <div className="frame">
-            <h2>Leadership and volunteering</h2>
+            <h2>Leadership and Volunteering</h2>
             <p className="sub">What I do outside work and class. Press a group to pick it out.</p>
             <Community />
           </div>
@@ -151,7 +151,7 @@ export default function App() {
 
         <section id="contact">
           <div className="frame">
-            <h2>Contact me</h2>
+            <h2>Contact Me</h2>
             <p className="sub">Hiring, building something or just curious? I’d like to hear from you.</p>
             <Contact />
           </div>

@@ -20,7 +20,7 @@ export default function Palette({ open, setOpen, toggleTheme }: { open: boolean;
     { label: 'Résumé (PDF)', hint: 'Link', run: visit(resume) },
     { label: 'GitHub', hint: 'Link', run: visit(github) },
     { label: 'LinkedIn', hint: 'Link', run: visit(linkedin) },
-    { label: 'Switch light or dark', hint: 'Action', run: toggleTheme },
+    { label: 'Switch Light or Dark', hint: 'Action', run: toggleTheme },
   ]
   const q = query.trim().toLowerCase()
   const found = commands.filter((c) => `${c.label} ${c.hint}`.toLowerCase().includes(q))

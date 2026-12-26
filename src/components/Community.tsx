@@ -27,7 +27,7 @@ export default function Community() {
           <li key={r.role + r.org} className={`${r.kind.toLowerCase()}${kind && kind !== r.kind ? ' faded' : ''}`}>
             <div>
               <b>{r.role}</b>
-              <span>{r.org}. {name(r.spans[0][0])} to {r.spans.at(-1)![1] ? name(r.spans.at(-1)![1]!) : 'now'}{r.extra ? `. ${r.extra}` : ''}</span>
+              <span>{r.org}. {name(r.spans[0][0])} to {r.spans.at(-1)![1] ? name(r.spans.at(-1)![1]!) : 'Present'}{r.extra ? `. ${r.extra}` : ''}</span>
             </div>
             <div className="track" aria-hidden="true">
               {years.map((y) => <s key={y} style={{ left: at((y - FIRST_YEAR) * 12) }} />)}

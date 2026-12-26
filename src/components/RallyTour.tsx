@@ -12,7 +12,7 @@ type Step = { title: string; text: string; alt: string; still: number; frames: F
 // Real Rally screens, taken from a private copy of the app filled with sample people and quests.
 const steps: Step[] = [
   {
-    title: 'Find a quest', text: 'Suggestions picked from the interests you choose.', still: 1,
+    title: 'Find a Quest', text: 'Suggestions picked from the interests you choose.', still: 1,
     alt: 'Rally’s browse screen, listing small group plans such as a hawker supper crawl and a sunset picnic',
     frames: [
       { src: 'welcome', ms: 2000, enter: 'slide', tap: [50, 80] },
@@ -20,12 +20,12 @@ const steps: Step[] = [
     ],
   },
   {
-    title: 'See everything first', text: 'Place, time, cost and who’s going, before you commit.', still: 0,
+    title: 'See Everything First', text: 'Place, time, cost and who’s going, before you commit.', still: 0,
     alt: 'A sunset picnic at East Coast Park, with its time, cost and the three people already going',
     frames: [{ src: 'detail', ms: 4400, enter: 'slide', pan: 1, tap: [50, 95] }],
   },
   {
-    title: 'Join with care', text: 'A short safety reminder, then your spot is saved.', still: 0,
+    title: 'Join with Care', text: 'A short safety reminder, then your spot is saved.', still: 0,
     alt: 'A reminder to meet in public and tell someone you trust, with a button to save your spot',
     frames: [
       { src: 'ask', ms: 2800, enter: 'fade', tap: [50, 61] },
@@ -33,7 +33,7 @@ const steps: Step[] = [
     ],
   },
   {
-    title: 'Meet the group', text: 'Chat to plan. Messages disappear after 24 hours.', still: 2,
+    title: 'Meet the Group', text: 'Chat to plan. Messages disappear after 24 hours.', still: 2,
     alt: 'The group chat, where three people say hello and share what food they will bring',
     frames: [
       { src: 'chat-1', ms: 1800, enter: 'slide' },
@@ -42,7 +42,7 @@ const steps: Step[] = [
     ],
   },
   {
-    title: 'Host in one line', text: 'Type your plan, and Quick fill completes the form.', still: 4,
+    title: 'Host in One Line', text: 'Type your plan, and Quick Fill completes the form.', still: 4,
     alt: 'One typed sentence about a picnic, turned into a filled-in form with the title, place, date and time',
     frames: [
       { src: 'host-1', ms: 1000, enter: 'slide' },
@@ -54,7 +54,7 @@ const steps: Step[] = [
     ],
   },
   {
-    title: 'Stay safe', text: 'Vibe-Shielding and The 24-Hour Vault, explained in the app.', still: 0,
+    title: 'Stay Safe', text: 'Vibe-Shielding and The 24-Hour Vault, explained in the app.', still: 0,
     alt: 'Rally’s safety page, explaining Vibe-Shielding and The 24-Hour Vault',
     frames: [{ src: 'safety', ms: 5000, enter: 'slide' }],
   },
@@ -111,7 +111,7 @@ export default function RallyTour() {
         </ol>
         <button className="play" type="button" onClick={() => setPlaying(!playing)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M7 4.500v15l12-7.500z'} /></svg>
-          {playing ? 'Pause' : 'Play the tour'}
+          {playing ? 'Pause' : 'Play the Tour'}
         </button>
       </div>
     </div>

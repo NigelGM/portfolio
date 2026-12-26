@@ -8,13 +8,13 @@ const fields: [RegExp, string][] = [
   [/skin|rash|itch|acne/, 'Dermatology'],
   [/tooth|teeth|gum/, 'Dental'],
   [/eye|vision|sight/, 'Eye'],
-  [/ear|throat|nose|sinus/, 'Ear, nose and throat'],
+  [/ear|throat|nose|sinus/, 'Ear, Nose and Throat'],
   [/ankle|knee|back|wrist|bone|shoulder|sprain/, 'Orthopaedics'],
   [/stomach|nausea|vomit|tummy/, 'Digestive'],
   [/headache|migraine|dizz|numb/, 'Neurology'],
   [/cough|breath|asthma|wheez/, 'Respiratory'],
 ]
-const fieldFor = (symptom: string) => fields.find(([re]) => re.test(symptom.toLowerCase()))?.[1] ?? 'General medicine'
+const fieldFor = (symptom: string) => fields.find(([re]) => re.test(symptom.toLowerCase()))?.[1] ?? 'General Medicine'
 
 const start: Patient[] = [
   { no: 1, name: 'Tan', symptom: 'chest pain' },
@@ -65,7 +65,7 @@ export default function ClinicDemo() {
           {state.list.map((p) => (
             <tr key={p.no}>
               <td>{p.no}</td>
-              <td><b>{p.name}</b> {p.symptom}</td>
+              <td><b>{p.name}</b> {p.symptom[0].toUpperCase() + p.symptom.slice(1)}</td>
               <td><span className="field">{fieldFor(p.symptom)}</span></td>
               <td><button type="button" onClick={() => run(`done ${p.no}`)} aria-label={`Mark ${p.name} done`}>Done</button></td>
             </tr>

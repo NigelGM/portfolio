@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 const areas = [
   { name: 'Storage', checks: 10, fix: [3, 7] },
   { name: 'Encryption', checks: 9, fix: [] },
-  { name: 'Sign-in', checks: 9, fix: [5] },
+  { name: 'Sign-In', checks: 9, fix: [5] },
   { name: 'Network', checks: 10, fix: [2] },
   { name: 'Platform', checks: 9, fix: [] },
   { name: 'Code', checks: 10, fix: [8] },
@@ -50,14 +50,14 @@ export default function SecurifyDemo() {
               <li key={a.name}>
                 <span>{a.name}</span>
                 <span className="bar"><i style={{ width: `${(n / a.checks) * 100}%` }} /></span>
-                <span className={bad ? 'bad' : 'dim'}>{bad ? `${bad} to fix` : n === a.checks ? 'Clear' : ''}</span>
+                <span className={bad ? 'bad' : 'dim'}>{bad ? `${bad} to Fix` : n === a.checks ? 'Clear' : ''}</span>
               </li>
             )
           })}
         </ul>
         <div className="scan-foot">
-          <p><b>{done}</b> of {TOTAL} checks</p>
-          <button className="btn" type="button" onClick={scan} disabled={running}>{running ? 'Scanning' : finished ? 'Scan again' : 'Scan a sample app'}</button>
+          <p><b>{done}</b> of {TOTAL} Checks</p>
+          <button className="btn" type="button" onClick={scan} disabled={running}>{running ? 'Scanning' : finished ? 'Scan Again' : 'Scan a Sample App'}</button>
         </div>
         <p className="vh" role="status">{finished ? `Scan finished. ${found} things to fix.` : ''}</p>
       </div>

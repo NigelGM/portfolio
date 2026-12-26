@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 const stages = [
-  { when: 'Just sent', look: 'seen', status: 'The group can see it, so everyone can plan.' },
-  { when: 'After 24 hours', look: 'hidden', status: 'Hidden from the chat. Kept only for safety reviews.' },
-  { when: 'After about 30 days', look: 'gone', status: 'Deleted.' },
+  { when: 'Just Sent', look: 'seen', status: 'The group can see it, so everyone can plan.' },
+  { when: 'After 24 Hours', look: 'hidden', status: 'Hidden from the chat. Kept only for safety reviews.' },
+  { when: 'After About 30 Days', look: 'gone', status: 'Deleted.' },
 ]
 
 /** Rally's two safety ideas. The second one can be stepped through in time. */

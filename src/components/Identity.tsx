@@ -82,7 +82,7 @@ function Typed() {
   }, [])
   return (
     <p className="typed">
-      <span className="vh">Currently {typed.join(', ')}.</span>
+      <span className="vh">{typed.join('. ')}.</span>
       <span aria-hidden="true"><b>&gt;</b> {text}<i /></span>
     </p>
   )
@@ -106,7 +106,7 @@ export default function Identity() {
           <Typed />
           <div className="lead">{introduction.map((p) => <p key={p}>{p}</p>)}<p><mark>{looking}</mark></p></div>
           <p className="links">
-            <a className="btn" href="#contact">Contact me</a>
+            <a className="btn" href="#contact">Contact Me</a>
             <a href={resume} download>Résumé</a>
             <a href={github}>GitHub</a>
             <a href={linkedin}>LinkedIn</a>
@@ -116,10 +116,10 @@ export default function Identity() {
           <dl>
             <div><dt>Name</dt><dd>Nigel Gabriel Morais</dd></div>
             <div><dt>Now</dt><dd>Software Engineering &amp; Automation Intern at NVPC</dd></div>
-            <div><dt>Building</dt><dd><a href="#rally">Rally</a>, as co-founder and CTO</dd></div>
+            <div><dt>Building</dt><dd><a href="#rally">Rally</a>, as Co-Founder and CTO</dd></div>
             <div><dt>Location</dt><dd>Singapore <Clock /></dd></div>
-            <div><dt>Awards</dt><dd>SoC Student Award for leadership, Cisco Systems Silver Medal</dd></div>
-            <div><dt>Open to</dt><dd>Internship or full-time Software Engineer role</dd></div>
+            <div><dt>Awards</dt><dd>SoC Student Award for Leadership, Cisco Systems Silver Medal</dd></div>
+            <div><dt>Open To</dt><dd>Internship or Full-Time Software Engineer Role</dd></div>
           </dl>
         </figure>
         <ul className="stats">

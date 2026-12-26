@@ -13,13 +13,13 @@ An interactive portfolio where visitors can try my projects in the page, not jus
 
 ## About me
 
-I study Information Security at the National University of Singapore, and I'm the co-founder and CTO of Rally. I'm looking for a **July to December 2027 internship** or a **full-time Software Engineer role**.
+I study Information Security at the National University of Singapore, and I'm the Co-Founder and CTO of Rally. I'm looking for a **July to December 2027 internship** or a **full-time Software Engineer role**.
 
 ## Featured projects
 
 | Project | What it does | My role | Links |
 |---|---|---|---|
-| **Rally** | Helps people in Singapore meet in person through small group plans | Co-founder and CTO | [Live app](https://rally-sg.vercel.app) |
+| **Rally** | Helps people in Singapore meet in person through small group plans | Co-Founder and CTO | [Live app](https://rally-sg.vercel.app) |
 | **ClinicConnect** | Lets triage coordinators manage patients by typing or clicking | Software Engineer, in a student team | [Code](https://github.com/AY2526S2-CS2103-F11-4/tp) · [Project site](https://ay2526s2-cs2103-f11-4.github.io/tp/) |
 | **Securify** | Checks Android and iOS apps for security problems | Core Developer | [See it on the site](https://nigelgm.vercel.app/#securify) |
 

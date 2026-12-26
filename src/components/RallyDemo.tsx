@@ -78,11 +78,11 @@ export default function RallyDemo() {
         <div className="quest-side">
           <p className="seats">
             <span aria-hidden="true">{Array.from({ length: groupSize }, (_, i) => <i key={i} className={i < quest.people.length ? 'on' : i < going ? 'you' : ''} />)}</span>
-            {going} of {groupSize} going
+            {going} of {groupSize} Going
           </p>
           {phase === 'met'
-            ? <button className="btn" type="button" onClick={() => pick((selected + 1) % quests.length)}>{keep.length ? 'Plan round two' : 'Find another quest'}</button>
-            : <button className="btn" type="button" disabled={joined} onClick={join}>{joined ? 'On your way' : 'Join this quest'}</button>}
+            ? <button className="btn" type="button" onClick={() => pick((selected + 1) % quests.length)}>{keep.length ? 'Plan Round Two' : 'Find Another Quest'}</button>
+            : <button className="btn" type="button" disabled={joined} onClick={join}>{joined ? 'On Your Way' : 'Join This Quest'}</button>}
         </div>
       </div>
     </div>

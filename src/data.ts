@@ -5,7 +5,7 @@ export const github = 'https://github.com/NigelGM'
 export const linkedin = 'https://www.linkedin.com/in/nigelmorais'
 export const rallyUrl = 'https://rally-sg.vercel.app'
 export const resume = './Nigel-Gabriel-Morais-Resume.pdf'
-export const lookingFor = 'A July to December 2027 internship, or a full-time Software Engineer role'
+export const lookingFor = 'July to December 2027 Internship or Full-Time Software Engineer Role'
 
 export const sections = [
   { id: 'top', label: 'Identity' },
@@ -25,13 +25,13 @@ export const introduction = [
   'I am passionate about using technology for good to create impactful solutions and aim to further develop my expertise in cybersecurity and AI to address emerging challenges in the field.',
 ]
 export const looking = 'I am currently looking for a July to December 2027 internship or a full-time Software Engineer role.'
-export const typed = ['building Rally, so plans leave the group chat', 'looking for an internship or full-time role']
+export const typed = ['Building Rally, so plans leave the group chat', 'Looking for an internship or full-time role']
 
 export const stats = [
-  { figure: '<1 year', text: 'from founding Rally to a live pilot' },
-  { figure: '75+', text: 'security checks on a mobile app in under 45 seconds, with Securify' },
-  { figure: '<100 ms', text: 'to show caregivers live patient readings at PneuRelief' },
-  { figure: '2nd', text: 'in my whole diploma, earning a Cisco Systems Silver Medal' },
+  { figure: '<1 Year', text: 'From founding Rally to a live pilot' },
+  { figure: '75+', text: 'Security checks on a mobile app in under 45 seconds, with Securify' },
+  { figure: '<100 ms', text: 'To show caregivers live patient readings at PneuRelief' },
+  { figure: '2nd', text: 'In my whole diploma, earning a Cisco Systems Silver Medal' },
 ]
 
 /* ---------- Projects ---------- */
@@ -41,13 +41,13 @@ export const projects: Record<'rally' | 'clinic' | 'securify', Project> = {
   rally: {
     id: 'rally',
     name: 'Rally',
-    meta: 'Co-founder and CTO, January 2026 to present. Live in pilot',
+    meta: 'Co-Founder and CTO, January 2026 to Present. Live in Pilot',
     tagline: 'Make plans, not small talk.',
     intro: 'Too many plans die in the group chat. Rally turns them into real ones: small groups in Singapore, doing something they already like, in person.',
     why: {
       figure: '56%',
       text: 'of people aged 21 to 34 in a Singapore poll said they sometimes feel anxious talking to others in person. Rally makes the first step smaller: a small group, a clear plan and something to do together.',
-      source: 'IPS poll, 2023',
+      source: 'IPS Poll, 2023',
       url: 'https://mothership.sg/2024/01/ips-poll-young-singaporeans-loneliness/',
     },
     points: [
@@ -57,7 +57,7 @@ export const projects: Record<'rally' | 'clinic' | 'securify', Project> = {
       '==Vibe-Shielding.== Report or block anyone from a quest page. They aren’t told who reported them.',
       '==The 24-Hour Vault.== Quest chats are hidden after 24 hours, then deleted after about 30 days.',
     ],
-    links: [{ label: 'See Rally live', url: rallyUrl }],
+    links: [{ label: 'See Rally Live', url: rallyUrl }],
   },
   clinic: {
     id: 'clinicconnect',
@@ -69,12 +69,12 @@ export const projects: Record<'rally' | 'clinic' | 'securify', Project> = {
       '==90% accurate== at sorting symptoms into 10 medical fields, with an AI assistant.',
       '==Built to be relied on,== with more than 50 automated tests covering over 85% of the code.',
     ],
-    links: [{ label: 'See the code', url: 'https://github.com/AY2526S2-CS2103-F11-4/tp' }, { label: 'Project site', url: 'https://ay2526s2-cs2103-f11-4.github.io/tp/' }],
+    links: [{ label: 'See the Code', url: 'https://github.com/AY2526S2-CS2103-F11-4/tp' }, { label: 'Project Site', url: 'https://ay2526s2-cs2103-f11-4.github.io/tp/' }],
   },
   securify: {
     id: 'securify',
     name: 'Securify',
-    meta: 'Core Developer, January 2026 to present',
+    meta: 'Core Developer, January 2026 to Present',
     intro: 'One overlooked setting can put everyone who uses an app at risk. Securify checks Android and iOS apps, so problems get fixed before attackers find them.',
     points: [
       '==Fast enough for every build.== All the checks finish in under 45 seconds.',
@@ -88,9 +88,9 @@ export const projects: Record<'rally' | 'clinic' | 'securify', Project> = {
 export type Quest = { tag: string; title: string; when: string; where: string; cost: string; people: string[] }
 export const groupSize = 4
 export const quests: Quest[] = [
-  { tag: 'Picnic', title: 'Sunset picnic by the sea', when: 'Saturday, 5.30 pm', where: 'East Coast Park', cost: 'Free', people: ['Mei', 'Arjun', 'Farah'] },
-  { tag: 'Board games', title: 'Board games and kopi', when: 'Sunday, 2 pm', where: 'A kopitiam in Tiong Bahru', cost: 'About $6', people: ['Jun Wei', 'Priya'] },
-  { tag: 'Supper', title: 'Hawker supper crawl', when: 'Friday, 8 pm', where: 'Old Airport Road', cost: 'About $12', people: ['Siti', 'Daniel', 'Kai'] },
+  { tag: 'Picnic', title: 'Sunset Picnic by the Sea', when: 'Saturday, 5.30 pm', where: 'East Coast Park', cost: 'Free', people: ['Mei', 'Arjun', 'Farah'] },
+  { tag: 'Board Games', title: 'Board Games and Kopi', when: 'Sunday, 2 pm', where: 'A kopitiam in Tiong Bahru', cost: 'About $6', people: ['Jun Wei', 'Priya'] },
+  { tag: 'Supper', title: 'Hawker Supper Crawl', when: 'Friday, 8 pm', where: 'Old Airport Road', cost: 'About $12', people: ['Siti', 'Daniel', 'Kai'] },
 ]
 
 /* ---------- Skills ---------- */
@@ -100,7 +100,7 @@ export type Skill = { icon: IconName; name: string; used?: string; purpose?: str
 export const skillNote = (s: Skill) => (s.used ? `Used in ${s.used}` : `For ${s.purpose}`)
 export const skillGroups: { name: string; skills: Skill[] }[] = [
   {
-    name: 'Code and interfaces',
+    name: 'Code and Interfaces',
     skills: [
       { icon: 'python', name: 'Python', used: 'Securify, PneuRelief and SystemEngineer360' },
       { icon: 'typescript', name: 'TypeScript', used: 'Rally and PneuRelief' },
@@ -109,7 +109,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     ],
   },
   {
-    name: 'Apps and data',
+    name: 'Apps and Data',
     skills: [
       { icon: 'nextjs', name: 'Next.js', used: 'Rally' },
       { icon: 'fastapi', name: 'FastAPI', used: 'PneuRelief' },
@@ -118,7 +118,7 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     ],
   },
   {
-    name: 'AI and automation',
+    name: 'AI and Automation',
     skills: [
       { icon: 'openai', name: 'OpenAI API', used: 'Securify and ClinicConnect' },
       { icon: 'powerautomate', name: 'Power Automate', used: 'internship work' },
@@ -127,16 +127,16 @@ export const skillGroups: { name: string; skills: Skill[] }[] = [
     ],
   },
   {
-    name: 'Security and systems',
+    name: 'Security and Systems',
     skills: [
-      { icon: 'owasp', name: 'OWASP mobile and web security', used: 'Securify' },
-      { icon: 'cisco', name: 'Cisco networking', used: 'SystemEngineer360 and Cisco NetAcad Riders' },
-      { icon: 'windows', name: 'Windows security', used: 'CSIT' },
+      { icon: 'owasp', name: 'OWASP Mobile and Web Security', used: 'Securify' },
+      { icon: 'cisco', name: 'Cisco Networking', used: 'SystemEngineer360 and Cisco NetAcad Riders' },
+      { icon: 'windows', name: 'Windows Security', used: 'CSIT' },
       { icon: 'git', name: 'Git', used: 'every project here' },
     ],
   },
   {
-    name: 'Security tools',
+    name: 'Security Tools',
     skills: [
       { icon: 'burpsuite', name: 'Burp Suite', purpose: 'testing the security of web apps' },
       { icon: 'kalilinux', name: 'Kali Linux', purpose: 'penetration testing' },
@@ -153,7 +153,7 @@ export type Shoot = { id: string; dates: string; title: string; sub: string; poi
 
 export const work: Shoot[] = [
   {
-    id: 'nvpc', now: true, dates: 'Jun 2026 to now',
+    id: 'nvpc', now: true, dates: 'Jun 2026 to Present',
     title: 'National Volunteer and Philanthropy Centre', sub: 'Software Engineering & Automation Intern',
     points: [
       'Cut ==manual admin work by 30%== by extending the central contract repository.',
@@ -162,8 +162,8 @@ export const work: Shoot[] = [
     ],
   },
   {
-    id: 'rallytheworld', now: true, dates: 'Jan 2026 to now',
-    title: 'RallyTheWorld', sub: 'Co-founder and CTO',
+    id: 'rallytheworld', now: true, dates: 'Jan 2026 to Present',
+    title: 'RallyTheWorld', sub: 'Co-Founder and CTO',
     points: [
       'Co-founded the startup behind Rally, and lead its technology.',
       'Took it from ==founding to a live pilot in under a year==.',
@@ -173,7 +173,7 @@ export const work: Shoot[] = [
   {
     id: 'commit', dates: 'Sep 2025 to Apr 2026',
     title: 'NUSSU CommIT', sub: 'Software Engineer, Technical Cell',
-    points: ['Back-end web development and project management for the student union’s IT committee.'],
+    points: ['Back-end web development and project management for the NUS Students’ Union’s IT Committee.'],
   },
   {
     id: 'pneurelief', dates: 'Aug 2025 to Feb 2026',
@@ -192,7 +192,7 @@ export const work: Shoot[] = [
   {
     id: 'csit', dates: 'Sep 2023 to Feb 2024',
     title: 'Centre for Strategic Infocomm Technologies', sub: 'Cybersecurity Software Researcher Intern',
-    leaves: [{ name: 'Internship grade: A' }],
+    leaves: [{ name: 'Internship Grade: A' }],
     points: [
       'Led research into ==Windows security==, to help defend against attacks.',
       'Compared how Windows protections have improved across versions.',
@@ -212,7 +212,7 @@ export const work: Shoot[] = [
 
 export const education: Shoot[] = [
   {
-    id: 'nus', now: true, dates: 'Aug 2024 to now',
+    id: 'nus', now: true, dates: 'Aug 2024 to Present',
     title: 'National University of Singapore', sub: 'Bachelor of Computing in Information Security with Honours',
     leaves: [
       { name: 'SoC Student Award, Bronze (Leadership)', why: 'School of Computing, 2026' },
@@ -244,11 +244,11 @@ export type Kind = 'Leadership' | 'Volunteering' | 'Communities'
 export type Role = { kind: Kind; role: string; org: string; spans: [string, string?][]; extra?: string }
 export const community: Role[] = [
   { kind: 'Leadership', role: 'Operations Director, SoC Computing Day', org: 'NUS Students’ Computing Club', spans: [['2025-11']] },
-  { kind: 'Leadership', role: 'Finance Secretary, three student events', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07'], ['2025-11', '2026-05']], extra: 'Computing Bash, LifeHack and Youth Engagement' },
-  { kind: 'Leadership', role: 'Programmes Head, Freshmen Orientation Week', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07']], extra: 'Also an orientation group leader' },
+  { kind: 'Leadership', role: 'Finance Secretary, Three Student Events', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07'], ['2025-11', '2026-05']], extra: 'Computing Bash, LifeHack and Youth Engagement' },
+  { kind: 'Leadership', role: 'Programmes Head, Freshmen Orientation Week', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-07']], extra: 'Also an Orientation Group Leader' },
   { kind: 'Leadership', role: 'Project Director, SoC Meliorium and Exam Welfare Packs', org: 'NUS Students’ Computing Club', spans: [['2024-11', '2025-04']] },
-  { kind: 'Leadership', role: 'Exco member, EEE Student Ambassadors', org: 'Singapore Polytechnic', spans: [['2023-01', '2024-02']] },
-  { kind: 'Leadership', role: 'Student leader, Peer Tutoring Committee', org: 'Singapore Polytechnic', spans: [['2022-11', '2023-11']], extra: 'One of five' },
+  { kind: 'Leadership', role: 'Exco Member, EEE Student Ambassadors', org: 'Singapore Polytechnic', spans: [['2023-01', '2024-02']] },
+  { kind: 'Leadership', role: 'Student Leader, Peer Tutoring Committee', org: 'Singapore Polytechnic', spans: [['2022-11', '2023-11']], extra: 'One of Five' },
   { kind: 'Leadership', role: 'Treasurer, Strength Athletics', org: 'Singapore Polytechnic', spans: [['2022-03', '2023-03']] },
   { kind: 'Volunteering', role: 'Silver Generation Ambassador', org: 'Agency for Integrated Care', spans: [['2026-08']] },
   { kind: 'Volunteering', role: 'Assistant-in-Charge, PH Programming for Kids', org: 'National University of Singapore', spans: [['2025-09', '2026-07'], ['2026-09']] },

@@ -53,16 +53,16 @@ export default function Contact() {
           ))}
         </fieldset>
         <div className="pair">
-          <label className="row" htmlFor="contact-name">Your name<input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100} required /></label>
-          <label className="row" htmlFor="contact-email">Your email<input id="contact-email" type="email" value={from} onChange={(e) => setFrom(e.target.value)} autoComplete="email" maxLength={200} required /></label>
+          <label className="row" htmlFor="contact-name">Your Name<input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100} required /></label>
+          <label className="row" htmlFor="contact-email">Your Email<input id="contact-email" type="email" value={from} onChange={(e) => setFrom(e.target.value)} autoComplete="email" maxLength={200} required /></label>
         </div>
         <label className="row" htmlFor="contact-message">Message<textarea id="contact-message" rows={5} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={5000} required /></label>
         {/* Hidden from people. Only bots fill it in. */}
         <input className="trap" type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" />
         {state === 'failed' && <p className="status failed" role="alert">{note}</p>}
         <div className="send">
-          <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : state === 'failed' ? 'Try again' : 'Send message'}</button>
-          {state === 'failed' && <a className="btn plain" href={linkedin}>Message me on LinkedIn</a>}
+          <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : state === 'failed' ? 'Try Again' : 'Send Message'}</button>
+          {state === 'failed' && <a className="btn plain" href={linkedin}>Message Me on LinkedIn</a>}
         </div>
         <p className={`status${state === 'sent' ? ' sent' : ''}`} role="status">
           {state === 'sent' ? note : state === 'failed' ? '' : 'This sends me a message directly. Please don’t include confidential information.'}
@@ -73,7 +73,7 @@ export default function Contact() {
         <div><dt>GitHub</dt><dd><a href={github}>github.com/NigelGM</a></dd></div>
         <div><dt>Résumé</dt><dd><a href={resume} download>Download PDF</a></dd></div>
         <div><dt>Location</dt><dd>Singapore</dd></div>
-        <div><dt>Open to</dt><dd>{lookingFor}</dd></div>
+        <div><dt>Open To</dt><dd>{lookingFor}</dd></div>
       </dl>
     </div>
   )
