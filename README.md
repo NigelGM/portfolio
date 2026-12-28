@@ -13,7 +13,7 @@ An interactive portfolio where visitors can try my projects in the page, not jus
 
 ## About me
 
-I study Information Security at the National University of Singapore, and I'm the Co-Founder and CTO of Rally. I'm looking for a **July to December 2027 internship** or a **full-time Software Engineer role**.
+I study Information Security at the National University of Singapore, and I'm the Co-Founder and CTO of Rally. I'm looking for a **June to December 2027 internship** or a **full-time Software Engineer role**.
 
 ## Featured projects
 

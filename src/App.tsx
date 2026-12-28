@@ -161,7 +161,7 @@ export default function App() {
         <section id="work">
           <div className="frame">
             <h2>Work Experience</h2>
-            <Stem shoots={work} root="Started June 2022" next={<><h3>What’s Next?</h3><p>I’m ready to bring what I’ve learnt building Rally to a July to December 2027 internship or a full-time Software Engineer role. <a href="#contact">Contact Me</a></p></>} />
+            <Stem shoots={work} root="Started June 2022" next={<><h3>What’s Next?</h3><p>I’m ready to bring what I’ve learnt building Rally to a June to December 2027 internship or a full-time Software Engineer role. <a href="#contact">Contact Me</a></p></>} />
           </div>
         </section>
 

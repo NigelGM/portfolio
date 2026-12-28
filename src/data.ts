@@ -5,7 +5,7 @@ export const github = 'https://github.com/NigelGM'
 export const linkedin = 'https://www.linkedin.com/in/nigelmorais'
 export const rallyUrl = 'https://rally-sg.vercel.app'
 export const resume = './Nigel-Gabriel-Morais-Resume.pdf'
-export const lookingFor = 'July to December 2027 Internship or Full-Time Software Engineer Role'
+export const lookingFor = 'June to December 2027 Internship or Full-Time Software Engineer Role'
 
 export const sections = [
   { id: 'top', label: 'Identity' },
@@ -26,7 +26,7 @@ export const introduction = [
   'I co-founded Rally and led its technology ==from founding to a live pilot in under a year==. At the National Volunteer and Philanthropy Centre, my automation has ==cut manual administrative work by 30%==.',
   'I study Information Security at NUS, researched Windows security at CSIT, and volunteer with seniors and children.',
 ]
-export const looking = 'I am currently looking for a July to December 2027 internship or a full-time Software Engineer role.'
+export const looking = 'I am currently looking for a June to December 2027 internship or a full-time Software Engineer role.'
 export const typed = ['Building Rally, so plans leave the group chat', 'Looking for an internship or full-time role']
 
 export const stats = [
